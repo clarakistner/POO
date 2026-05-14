@@ -3,17 +3,25 @@
 public class Main {
     public static void main(String[] args) {
 
-        CartaoCredito cartaoCredito = new CartaoCredito("1234", "clara", 5000.0, "777");
-        ProcessadorPagamento processadorPagamento = new ProcessadorPagamento(cartaoCredito);
+        Filme filme = new Filme(120, "Vovozonas", "4K");
+        Musica musica = new Musica(10, "Paper rings", "Taylor Swift");
 
-        processadorPagamento.executarVenda(6000.0);
-        //System.out.println(cartaoCredito.getLimiteDisponivel());
+        filme.exibirDetalhes();
+        System.out.println(filme.calcularCusto());
+        filme.darPlay();
+        filme.realizarDownload();
 
-        //processadorPagamento.executarVenda(4000.0);
-        //System.out.println(cartaoCredito.getLimiteDisponivel());
+        System.out.println();
 
-        //processadorPagamento.extornarVenda(2000.0);
-        //System.out.println(cartaoCredito.getLimiteDisponivel());
+        musica.exibirDetalhes();
+        System.out.println(musica.calcularCusto());
+        musica.darPlay();
 
+        processarPlayer(filme);
+        processarPlayer(musica);
     }
+
+    public static void processarPlayer(Reproduzivel item){
+        item.darPlay();
+    };
 }
