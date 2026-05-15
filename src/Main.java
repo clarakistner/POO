@@ -1,27 +1,25 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.ArrayList;
+import java.util.List;
+
 public class Main {
     public static void main(String[] args) {
 
-        Filme filme = new Filme(120, "Vovozonas", "4K");
-        Musica musica = new Musica(10, "Paper rings", "Taylor Swift");
+        List<MeioPagamento> carteira = new ArrayList<>();
+        carteira.add(new Boleto());
+        carteira.add(new CartaoCredito());
+        carteira.add(new Pix("12345678"));
 
-        filme.exibirDetalhes();
-        System.out.println(filme.calcularCusto());
-        filme.darPlay();
-        filme.realizarDownload();
+        for (MeioPagamento p : carteira) {
+            if (p.tipo().equalsIgnoreCase("Pix")) {
+                p.pagar(20.0);
+            } else if (p.tipo().equalsIgnoreCase("Boleto")) {
+                p.pagar(80.0);
+            } else {
+                p.pagar(145.0);
+            }
 
-        System.out.println();
+        }
 
-        musica.exibirDetalhes();
-        System.out.println(musica.calcularCusto());
-        musica.darPlay();
 
-        processarPlayer(filme);
-        processarPlayer(musica);
     }
-
-    public static void processarPlayer(Reproduzivel item){
-        item.darPlay();
-    };
 }
